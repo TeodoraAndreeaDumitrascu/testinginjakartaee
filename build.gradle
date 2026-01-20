@@ -1,0 +1,68 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group 'org.testinginjakartaee'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    maven { url 'https://jitpack.io' }
+}
+
+ext {
+    junitVersion = '5.10.2'
+}
+
+sourceCompatibility = '17'
+targetCompatibility = '17'
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+sourceSets {
+    main {
+        output.resourcesDir = "build/classes/java/main"
+    }
+    test {
+        output.resourcesDir = "build/classes/java/test"
+    }
+}
+
+dependencies {
+    // Jakarta EE 10 API
+    implementation 'jakarta.platform:jakarta.jakartaee-api:10.0.0'
+    implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl:3.0.1'
+
+    // JUnit 5
+    testImplementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${junitVersion}"
+
+
+    testImplementation 'de.hilling.junit.cdi:cdi-test-core:4.3.0'
+    testImplementation 'de.hilling.junit.cdi:cdi-test-jee:4.3.0'
+
+
+    testRuntimeOnly 'org.jboss.weld:weld-core-impl:5.0.1.Final'
+
+
+    testImplementation 'org.mockito:mockito-junit-jupiter:5.14.2'
+
+
+    testRuntimeOnly 'org.hibernate:hibernate-core-jakarta:5.6.15.Final'
+    testRuntimeOnly 'com.h2database:h2:2.3.232'
+
+
+    testImplementation 'org.slf4j:slf4j-simple:2.0.9'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+war {
+    archiveFileName = "Testing.war"
+    destinationDirectory = file("$buildDir/libs")
+}
